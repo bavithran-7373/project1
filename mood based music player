@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music player</title>
+  <style>
+    body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #74b9ff, #0984e3);
+    color: white;
+    padding: 20px;
+    transition: background 0.8s ease;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+p {
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+}
+
+.mood-buttons button {
+    font-size: 1.1rem;
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.mood-buttons button:hover {
+    transform: scale(1.05);
+}
+
+audio {
+    margin-top: 30px;
+    width: 80%;
+}
+  </style>
+</head>
+<body>
+  <h1>🎧 Mood-Based Music Player</h1>
+    <p>Select your mood:</p>
+    <div class="mood-buttons">
+        <button data-mood="happy">😊 Happy</button>
+        <button data-mood="sad">😢 Sad</button>
+        <button data-mood="relaxed">😌 Relaxed</button>
+        <button data-mood="energetic">⚡ Energetic</button>
+    </div>
+
+    <audio id="audioPlayer" controls autoplay></audio>
+    <script>
+      const moods = {
+    happy: {
+        color: "linear-gradient(135deg, #ffeaa7, #fdcb6e)",
+        songs: [
+            "https://www.bensound.com/bensound-music/bensound-happyrock.mp3",
+            "https://www.bensound.com/bensound-music/bensound-sunny.mp3"
+        ]
+    },
+    sad: {
+        color: "linear-gradient(135deg, #636e72, #2d3436)",
+        songs: [
+            "https://www.bensound.com/bensound-music/bensound-slowmotion.mp3",
+            "https://www.bensound.com/bensound-music/bensound-tenderness.mp3"
+        ]
+    },
+    relaxed: {
+        color: "linear-gradient(135deg, #55efc4, #00cec9)",
+        songs: [
+            "https://www.bensound.com/bensound-music/bensound-betterdays.mp3",
+            "https://www.bensound.com/bensound-music/bensound-relaxing.mp3"
+        ]
+    },
+    energetic: {
+        color: "linear-gradient(135deg, #d63031, #ff7675)",
+        songs: [
+            "https://www.bensound.com/bensound-music/bensound-epic.mp3",
+            "https://www.bensound.com/bensound-music/bensound-energy.mp3"
+        ]
+    }
+};
+
+const buttons = document.querySelectorAll(".mood-buttons button");
+const audioPlayer = document.getElementById("audioPlayer");
+
+buttons.forEach(button => {
+    button.addEventListener("click", () => {
+        const mood = button.getAttribute("data-mood");
+        document.body.style.background = moods[mood].color;
+        const songList = moods[mood].songs;
+        const randomSong = songList[Math.floor(Math.random() * songList.length)];
+        audioPlayer.src = randomSong;
+        audioPlayer.play();
+    });
+});
+    </script>
+</body>
+</html>
